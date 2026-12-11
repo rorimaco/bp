@@ -1,0 +1,26 @@
+{
+  "name": "bp-clean",
+  "version": "1.0.0",
+  "description": "Blood Pressure Calculator\r ASP.Net Core",
+  "main": "index.js",
+  "directories": {
+    "test": "tests"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rorimaco/bp.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/rorimaco/bp/issues"
+  },
+  "homepage": "https://github.com/rorimaco/bp#readme",
+  "devDependencies": {
+    "@playwright/test": "1.66.0"
+  }
+}

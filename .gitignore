@@ -264,3 +264,10 @@ CoverageReport/
 FreshCoverage/
 TestResults/
 
+
+node_modules/
+playwright-report/
+test-results/
+performance-results/
+zap-results/
+release-image.tar

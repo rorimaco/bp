@@ -1,3 +1,4 @@
+
 name: Continuous Integration
 
 on:
@@ -5,11 +6,9 @@ on:
     branches:
       - master
       - 'feature/**'
-
   pull_request:
     branches:
       - master
-
   workflow_dispatch:
 
 permissions:
@@ -66,6 +65,7 @@ jobs:
             /d:sonar.host.url="https://sonarcloud.io" \
             /d:sonar.token="$SONAR_TOKEN" \
             /d:sonar.cs.opencover.reportsPaths="TestResults/**/coverage.opencover.xml" \
+            /d:sonar.coverage.exclusions="tests/e2e/**,tests/performance/**" \
             /d:sonar.qualitygate.wait=true
 
       - name: Build application
@@ -142,5 +142,4 @@ jobs:
       id-token: write
 
     uses: ./.github/workflows/cd.yml
-
     secrets: inherit
