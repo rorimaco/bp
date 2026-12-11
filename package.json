@@ -22,5 +22,10 @@
   "homepage": "https://github.com/rorimaco/bp#readme",
   "devDependencies": {
     "@playwright/test": "1.66.0"
+  },
+  "dependencies": {
+    "jquery": "3.7.1",
+    "jquery-validation": "1.21.0",
+    "jquery-validation-unobtrusive": "4.0.0"
   }
 }
