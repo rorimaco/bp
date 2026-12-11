@@ -186,6 +186,7 @@ jobs:
   deploy-azure:
     name: Deploy to Azure
     needs: publish-image
+    environment: production
 
     if: >
       github.event_name == 'push' &&
