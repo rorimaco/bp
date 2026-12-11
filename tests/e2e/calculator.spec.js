@@ -15,13 +15,16 @@ for (const scenario of scenarios) {
 
         await page.locator('#BP_Systolic').fill(String(scenario.systolic));
         await page.locator('#BP_Diastolic').fill(String(scenario.diastolic));
-        await page.getByRole('button', { name: /calculate/i }).click();
 
-        await expect(page.getByText(scenario.category, { exact: true })).toBeVisible();
+        await page.getByRole('button', { name: 'Submit', exact: true }).click();
 
         await expect(page.getByText(
-            `${scenario.systolic}/${scenario.diastolic} mmHg`,
+            `Result: ${scenario.systolic}/${scenario.diastolic} mmHg`,
             { exact: true }
+        )).toBeVisible();
+
+        await expect(page.getByText(
+            scenario.category
         )).toBeVisible();
 
         await expect(page.locator('#systolic-marker')).toBeVisible();
@@ -34,10 +37,13 @@ test('Reject invalid blood pressure readings', async ({ page }) => {
 
     await page.locator('#BP_Systolic').fill('90');
     await page.locator('#BP_Diastolic').fill('90');
-    await page.getByRole('button', { name: /calculate/i }).click();
+
+    await page.getByRole('button', { name: 'Submit', exact: true }).click();
 
     await expect(page.getByText(
         'Systolic must be greater than Diastolic',
         { exact: true }
     )).toBeVisible();
+
+    await expect(page.locator('#systolic-marker')).toHaveCount(0);
 });
