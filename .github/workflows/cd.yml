@@ -27,7 +27,7 @@ jobs:
       - name: JavaScript dependency security scan
         run: |
           set -o pipefail
-          npm audit --omit=dev --audit-level=moderate \
+          npm audit --ignore-scripts --omit=dev --audit-level=moderate \
             | tee npm-security-report.txt
 
       - name: Build Docker image

@@ -45,7 +45,7 @@ jobs:
       - name: JavaScript dependency security scan
         run: |
           npm ci --ignore scripts
-          npm audit --omit=dev --audit-level=moderate
+          npm audit --ignore-scripts --omit=dev --audit-level=moderate
 
       - name: Dependency security scan
         run: |

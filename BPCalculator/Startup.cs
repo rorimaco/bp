@@ -28,8 +28,8 @@ namespace BPCalculator
             {
                 var headers = context.Response.Headers;
 
-                headers["X-Content-Type-Options"] = "nosniff";
-                headers["X-Frame-Options"] = "DENY";
+                headers.XContentTypeOptions = "nosniff";
+                headers.XFrameOptions = "DENY";
                 headers["Referrer-Policy"] = "no-referrer";
 
                 headers["Permissions-Policy"] =
@@ -39,7 +39,7 @@ namespace BPCalculator
                 headers["Cross-Origin-Embedder-Policy"] = "require-corp";
                 headers["Cross-Origin-Resource-Policy"] = "same-origin";
 
-                headers["Content-Security-Policy"] =
+                headers.ContentSecurityPolicy =
                     "default-src 'self'; " +
                     "script-src 'self'; " +
                     "style-src 'self' 'unsafe-inline'; " +
