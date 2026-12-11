@@ -69,3 +69,23 @@ body {
   white-space: nowrap;
   line-height: 60px; /* Vertically center the text there */
 }
+
+.bp-category-0 {
+    color: #2563eb;
+    font-weight: bold;
+}
+
+.bp-category-1 {
+    color: #15803d;
+    font-weight: bold;
+}
+
+.bp-category-2 {
+    color: #b45309;
+    font-weight: bold;
+}
+
+.bp-category-3 {
+    color: #dc2626;
+    font-weight: bold;
+}

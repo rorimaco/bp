@@ -1,11 +1,9 @@
-﻿@page
+﻿
+@page
 @model BPCalculator.Pages.BloodPressureModel
-
 @{
     ViewData["Title"] = "BP Category Calculator";
 }
-
-
 <h4>BP Category Calculator</h4>
 <hr />
 <div class="row">
@@ -50,15 +48,13 @@
                     <text x="300" y="95" text-anchor="end" font-size="10">190</text>
                 </svg>
                 <h5>Result: @Model.BP.Systolic/@Model.BP.Diastolic mmHg</h5>
-                var colour = new[] { "#2563eb", "#15803d", "#b45309", "#dc2626" }[(int)Model.BP.Category];
-                <div class="form-group" style="color:@colour;font-weight:bold;">
+                <div class="form-group bp-category-@((int)Model.BP.Category)">
                     @Html.DisplayFor(model => model.BP.Category, new { htmlAttributes = new { @class = "form-control" } })
                 </div>
             }
         </form>
     </div>
 </div>
-
 @section Scripts {
     @{
         await Html.RenderPartialAsync("_ValidationScriptsPartial");
