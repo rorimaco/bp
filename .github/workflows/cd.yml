@@ -39,14 +39,14 @@ jobs:
 
       - name: Install Playwright
         run: |
-          npm install --no-save @playwright/test
-          npx playwright install --with-deps chromium
+          npm ci --ignore-scripts
+          ./node_modules/.bin/playwright install --with-deps chromium
 
       - name: Run Playwright E2E tests
         env:
           BASE_URL: http://localhost:8080
         run: |
-          npx playwright test tests/e2e \
+          ./node_modules/.bin/playwright test tests/e2e \
             --reporter=list,html
 
       - name: Run k6 performance tests
@@ -68,7 +68,8 @@ jobs:
         if: ${{ !cancelled() }}
         run: |
           mkdir -p zap-results
-          chmod 777 zap-results
+          sudo chown 1000:1000 zap-results
+          chmod 755 zap-results
 
           set +e
 
