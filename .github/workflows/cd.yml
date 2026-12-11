@@ -68,8 +68,9 @@ jobs:
         if: ${{ !cancelled() }}
         run: |
           mkdir -p zap-results
-          sudo chown 1000:1000 zap-results
           chmod 755 zap-results
+          sudo chown 1000:1000 zap-results
+          
 
           set +e
 
