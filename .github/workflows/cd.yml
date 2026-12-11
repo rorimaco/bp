@@ -21,6 +21,15 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: Install locked JavaScript dependencies
+        run: npm ci --ignore-scripts
+
+      - name: JavaScript dependency security scan
+        run: |
+          set -o pipefail
+          npm audit --ignore-scripts --omit=dev --audit-level=moderate \
+            | tee npm-security-report.txt
+
       - name: Build Docker image
         run: docker build -t bp-calculator:latest .
 
@@ -39,7 +48,6 @@ jobs:
 
       - name: Install Playwright
         run: |
-          npm ci --ignore-scripts
           ./node_modules/.bin/playwright install --with-deps chromium
 
       - name: Run Playwright E2E tests
@@ -70,7 +78,6 @@ jobs:
           mkdir -p zap-results
           chmod 755 zap-results
           sudo chown 1000:1000 zap-results
-          
 
           set +e
 
@@ -85,15 +92,43 @@ jobs:
             -m 1
 
           RESULT=$?
-
           set -e
 
-          if [ "$RESULT" -eq 2 ]; then
-            echo "::warning::ZAP reported security warnings requiring review."
-          elif [ "$RESULT" -ne 0 ]; then
-            echo "Security scan failed with exit code $RESULT"
+          if [ "$RESULT" -ne 0 ] && [ "$RESULT" -ne 2 ]; then
+            echo "ZAP security scan failed."
             exit 1
           fi
+
+          python3 - <<'PY'
+          import json
+
+          with open("zap-results/zap-report.json") as report:
+              data = json.load(report)
+
+          blocking = []
+
+          for site in data.get("site", []):
+              for alert in site.get("alerts", []):
+                  risk = int(alert.get("riskcode", 0))
+
+                  if risk >= 2:
+                      blocking.append(alert["name"])
+
+          if blocking:
+              for alert in blocking:
+                  print(f"Blocking security finding: {alert}")
+
+              raise SystemExit(1)
+
+          print("Security gate passed: No high or medium risk findings.")
+          PY
+
+      - name: Upload JavaScript security report
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: npm-security-report
+          path: npm-security-report.txt
 
       - name: Upload Playwright report
         if: always()
@@ -118,11 +153,17 @@ jobs:
 
       - name: Display container logs
         if: always()
-        run: docker logs bp-calculator
+        run: |
+          if docker container inspect bp-calculator >/dev/null 2>&1; then
+            docker logs bp-calculator
+          fi
 
       - name: Stop QA environment
         if: always()
-        run: docker rm -f bp-calculator
+        run: |
+          if docker container inspect bp-calculator >/dev/null 2>&1; then
+            docker rm -f bp-calculator
+          fi
 
       - name: Save tested release image
         if: github.event_name == 'push' && github.ref == 'refs/heads/master'
@@ -289,6 +330,7 @@ jobs:
 
       - name: Automatically rollback failed deployment
         id: rollback
+
         if: >
           failure() &&
           steps.previous.outcome == 'success' &&
